@@ -1,0 +1,25 @@
+const captainController = require('../controllers/captain.controller');
+const auth = require('../middlewares/auth')
+const express = require('express');
+const router = express.Router();
+const { body } = require("express-validator")
+
+router.post('/registerCaptain',[
+    body('email').isEmail().withMessage('Invalid Email'),
+    body('fullname.firstname').isLength({ min: 3 }).withMessage('First name must be at least 3 characters long'),
+    body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long'),
+    body('vehicle.color').isLength({ min: 3 }).withMessage('Color must be at least 3 characters long'),
+    body('vehicle.plate').isLength({ min: 3 }).withMessage('Plate must be at least 3 characters long'),
+    body('vehicle.capacity').isInt({ min: 1 }).withMessage('Capacity must be at least 1'),
+    body('vehicle.vehicleType').isIn([ 'car', 'motorcycle', 'auto' ]).withMessage('Invalid vehicle type')
+],captainController.registerCaptain)
+
+router.post('/loginCaptain',[
+  body('email').isEmail().withMessage('Invalid Email'), 
+  body('password').isLength({ min: 6 }).withMessage('Password must be at least 6 characters long') 
+], captainController.loginCaptain)
+
+router.get('/Profile', auth.authCaptain, captainController.getCaptainProfile)
+module.exports = router
+
+router.get('/logout', auth.authCaptain, captainController.logoutcaptain)
