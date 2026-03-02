@@ -1,7 +1,7 @@
 const captainModel = require('../model/captain.model')
 
-module.exports.createCaptain = ({firstname, lastname, email, password, color, plate, capacity, vehicleType})=>{
-     if (!firstname || !email || !password || !color || !plate || !capacity || !vehicleType) {
+module.exports.createCaptain = ({firstname, lastname, email, password, color, plate, capacity, type})=>{
+     if (!firstname || !email || !password || !color || !plate || !capacity || !type) {
         throw new Error('All fields are required');
     }
 
@@ -16,7 +16,7 @@ module.exports.createCaptain = ({firstname, lastname, email, password, color, pl
              color,
              plate,
              capacity,
-             vehicleType
+             type
         }
     })
     return captain
